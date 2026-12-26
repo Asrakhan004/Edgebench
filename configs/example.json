@@ -1,0 +1,5 @@
+{
+  "name": "mobilenet-pet-baseline",
+  "seed": 42,
+  "batch_size": 16
+}
