@@ -2,7 +2,7 @@
 
 EdgeBench will train image classifiers, optimize them and measure the accuracy and speed trade-offs on real hardware.
 
-**Current status:** Foundation only. Configuration loading and automated checks are available. Training, inference and benchmarking are planned.
+**Current status:** Dataset preparation is in progress. Training, inference and benchmarking are planned.
 
 ## Get started on Windows
 
@@ -35,5 +35,17 @@ $env:TMP = $env:TEMP
 ```
 
 `configs/example.json` contains a name, random seed and batch size. It does not start training.
+
+## Obtain Oxford-IIIT Pet
+
+From the project folder with the virtual environment active, run
+
+```powershell
+python scripts/download_dataset.py
+```
+
+This downloads the [Oxford archives](https://www.robots.ox.ac.uk/~vgg/data/pets/), checks their published checksums and extracts them into `data/oxford_pets/`. Allow roughly 800 MB for downloads plus space for extracted files. The script skips existing `images/` and `annotations/` folders without verifying their contents. Use the image checker to validate existing images. To choose another location, pass `--data-dir <path>`.
+
+Oxford provides the dataset under CC BY-SA 4.0. See the source page for attribution and image copyright details.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREMENTS.md) and [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) for the design, machine assessment and progress.

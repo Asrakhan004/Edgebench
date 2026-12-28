@@ -7,8 +7,8 @@ __pycache__/
 build/
 dist/
 .env
-data/
-artifacts/
+/data/
+/artifacts/
 mlruns/
 outputs/
 work/

@@ -11,7 +11,7 @@ class ExperimentConfig:
 
     name: str
     seed: int = 42
-    batch_size: int = 16
+    batch_size: int = 8
 
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
