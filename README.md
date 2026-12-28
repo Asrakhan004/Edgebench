@@ -2,7 +2,7 @@
 
 EdgeBench will train image classifiers, optimize them and measure the accuracy and speed trade-offs on real hardware.
 
-**Current status:** Dataset preparation is in progress. Training, inference and benchmarking are planned.
+**Current status:** Dataset preparation is complete. Training, inference and benchmarking are planned.
 
 ## Get started on Windows
 
@@ -35,6 +35,17 @@ $env:TMP = $env:TEMP
 ```
 
 `configs/example.json` contains a name, random seed and batch size. It does not start training.
+
+## Install PyTorch on Windows
+
+With the project virtual environment active, install the CPU build first.
+
+```powershell
+python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[dev,ml]"
+```
+
+The `ml` extra records the optional PyTorch dependency. The first command selects the CPU package source.
 
 ## Obtain Oxford-IIIT Pet
 

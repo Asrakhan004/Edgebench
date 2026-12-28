@@ -6,7 +6,7 @@
 |---|---|---|
 | 0 | Environment assessment and design | Complete |
 | 1 | Package, configuration, linting and tests | Complete |
-| 2 | Oxford-IIIT Pet acquisition, splits and preprocessing | In progress |
+| 2 | Oxford-IIIT Pet acquisition, splits and preprocessing | Complete |
 | 3 | MobileNetV3-Small and ResNet18 training and evaluation | Pending |
 | 4 | ONNX export, static INT8 calibration and validation | Pending |
 | 5 | Repeated benchmarks and JSON/CSV reports | Pending |
@@ -21,14 +21,24 @@
 
 On Windows with Python 3.13.1, all 10 tests passed. Ruff lint and formatting checks passed. The example configuration loaded successfully.
 
+## Phase 2 verification
+
+- Oxford-IIIT Pet downloaded and extracted manually.
+- All 7,349 annotated images decoded successfully in the local integrity check.
+- Training and validation splits saved and breed counts checked.
+- Image preprocessing, ImageNet normalization and training augmentation implemented.
+- Saved split records and individual sample loading verified.
+- NumPy-to-PyTorch conversion verified with the CPU build.
+- The latest reported run passed 46 tests and Ruff checks.
+
+The download script was tested with local fixtures. A live download through the Oxford server remains unverified. Preserve the official test set for final evaluation.
+
 ## Next milestone
 
-The dataset was downloaded and extracted manually. All 7,349 images decoded successfully in the local integrity check. The training/validation split was saved and breed counts checked. Image preprocessing loads, crops and resizes images to RGB, scales pixels into float32 arrays in channel-height-width order, and provides ImageNet normalization. Saved split records and individual sample loading are implemented. A download script now checks archive checksums and extracts missing folders. The latest full test run passed 44 tests.
-
-The download script was tested with local fixtures. A live download through the Oxford server remains unverified. PyTorch tensor conversion and final end-to-end split-to-sample verification remain pending. Preserve the official test set for final evaluation.
+Implement model training and evaluation, starting with MobileNetV3-Small.
 
 ## Known limitations
 
 - No model training, inference, optimization or benchmark results exist yet.
-- Python 3.13 is used for the foundation on this machine. ML dependency compatibility still needs verification.
+- Python 3.13 and CPU PyTorch 2.7.1 were verified locally. Torchvision and later ML dependencies still need verification.
 - No CUDA device or Docker command was detected during the initial assessment.
