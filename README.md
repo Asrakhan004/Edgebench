@@ -2,7 +2,7 @@
 
 EdgeBench will train image classifiers, optimize them and measure the accuracy and speed trade-offs on real hardware.
 
-**Current status:** Dataset preparation is complete. Training, inference and benchmarking are planned.
+**Current status:** Dataset preparation and MobileNetV3-Small and ResNet18 training and validation are complete. Optimization and benchmarking are next.
 
 ## Get started on Windows
 
@@ -66,10 +66,24 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREM
 With the environment active, the Oxford dataset prepared, and the ML dependencies installed, run from the project root.
 
 ~~~powershell
-python scripts/train_mobilenet.py --epochs 5
+python scripts/train_mobilenet.py --epochs 10 --patience 3 --checkpoint artifacts/checkpoints/mobilenet_new.pt
 ~~~
 
 This CPU run trains the new classification layer on the full training split and validates after every epoch. It saves the lowest-validation-loss checkpoint and a JSON history in artifacts/checkpoints/. Training can take a while on CPU.
 
 Use --help to see options. To start another run, choose a new --checkpoint path. The script refuses to overwrite an existing checkpoint. The first run may download pretrained weights into artifacts/torch_cache/ if they are not already present.
 
+
+
+## Train and evaluate ResNet18
+
+With the ML environment active and the dataset prepared, choose a new checkpoint path for each training run.
+
+~~~powershell
+python scripts/train_resnet.py --epochs 10 --patience 3 --checkpoint artifacts/checkpoints/resnet18_new.pt
+python scripts/evaluate_resnet.py --checkpoint artifacts/checkpoints/resnet18_new.pt --output artifacts/reports/resnet18_new_validation.json
+~~~
+
+Both training scripts support `--lr-scheduler plateau` as an optional learning-rate schedule. It halves the rate after two consecutive epochs without sufficient validation-loss improvement. The default is a fixed learning rate. Histories record the learning rate used each epoch.
+
+Validation results guide model selection. Keep the official test split held out until final evaluation.

@@ -93,3 +93,33 @@ def test_fit_rejects_invalid_patience(tmp_path, patience):
             metadata={},
             patience=patience,
         )
+
+
+def test_plateau_scheduler_reduces_learning_rate(tmp_path, monkeypatch):
+    from edgebench.training import runner
+    from edgebench.training.setup import make_plateau_scheduler
+
+    losses = iter([1.0, 1.1, 1.2, 0.9])
+    monkeypatch.setattr(runner, "train_one_epoch", lambda *args, **kwargs: 0.7)
+    monkeypatch.setattr(runner, "validate_one_epoch", lambda *args: (next(losses), 0.8))
+    model = nn.Linear(2, 2)
+    loss_fn, optimizer = make_training_components(model)
+    scheduler = make_plateau_scheduler(optimizer)
+    path = tmp_path / "best.pt"
+
+    history = fit(
+        model,
+        None,
+        None,
+        loss_fn,
+        optimizer,
+        epochs=4,
+        checkpoint_path=path,
+        metadata={},
+        scheduler=scheduler,
+    )
+
+    assert [row["learning_rate"] for row in history] == pytest.approx([0.001, 0.001, 0.001, 0.0005])
+    checkpoint = torch.load(path, weights_only=True)
+    assert checkpoint["epoch"] == 4
+    assert checkpoint["scheduler_state_dict"] is not None

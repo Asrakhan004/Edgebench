@@ -7,7 +7,7 @@
 | 0 | Environment assessment and design | Complete |
 | 1 | Package, configuration, linting and tests | Complete |
 | 2 | Oxford-IIIT Pet acquisition, splits and preprocessing | Complete |
-| 3 | MobileNetV3-Small and ResNet18 training and evaluation | In progress |
+| 3 | MobileNetV3-Small and ResNet18 training and validation | Complete |
 | 4 | ONNX export, static INT8 calibration and validation | Pending |
 | 5 | Repeated benchmarks and JSON/CSV reports | Pending |
 | 6 | MLflow experiment tracking | Pending |
@@ -35,7 +35,7 @@ The download script was tested with local fixtures. A live download through the 
 
 ## Next milestone
 
-Run the early-stopping MobileNet experiment and implement ResNet18 training and evaluation.
+Start ONNX export and static INT8 calibration. Reserve the official test set for final evaluation after model selection.
 
 ## Known limitations
 
@@ -52,4 +52,9 @@ Run the early-stopping MobileNet experiment and implement ResNet18 training and 
 - A five-epoch MobileNet run was reported complete, with 90.35% best validation accuracy.
 - Detailed validation metrics and a saved report are available.
 - Early stopping is implemented with validation-loss patience and best-checkpoint saving.
-- A new early-stopping MobileNet run, ResNet18, scheduling and final test evaluation remain pending.
+- The reported early-stopping MobileNet run stopped at epoch 7 and retained epoch 4 by validation loss.
+- ResNet18 model, training and validation scripts and synthetic tests are implemented.
+- Reported ResNet18 run completed 10 epochs; best validation loss 0.2703 at epoch 9.
+- Reported validation accuracy and macro F1 were 91.58% and 91.31% for ResNet18, and 90.35% and 89.88% for MobileNetV3-Small.
+- Optional validation-loss plateau scheduling is now implemented and tested. The reported runs used a fixed learning rate.
+- Final official test evaluation remains deferred until model selection is complete.

@@ -16,7 +16,7 @@ from edgebench.data.loaders import make_dataloader
 from edgebench.data.torch_dataset import PetDataset
 from edgebench.models.mobilenet import load_mobilenet
 from edgebench.training.runner import fit
-from edgebench.training.setup import make_training_components
+from edgebench.training.setup import make_plateau_scheduler, make_training_components
 
 
 def main() -> None:
@@ -25,6 +25,7 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("data/oxford_pets"))
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--patience", type=int, default=3)
+    parser.add_argument("--lr-scheduler", choices=("none", "plateau"), default="none")
     parser.add_argument("--learning-rate", type=float, default=0.001)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument(
@@ -53,6 +54,7 @@ def main() -> None:
     val_loader = make_dataloader(val_data, config.batch_size, config.seed)
     model = load_mobilenet(num_classes=37)
     loss_fn, optimizer = make_training_components(model, args.learning_rate)
+    scheduler = make_plateau_scheduler(optimizer) if args.lr_scheduler == "plateau" else None
 
     split_hash = hashlib.sha256((args.data_dir / "split.json").read_bytes()).hexdigest()
     annotation_hash = hashlib.sha256(
@@ -66,6 +68,8 @@ def main() -> None:
         "learning_rate": args.learning_rate,
         "epochs_requested": args.epochs,
         "early_stopping_patience": args.patience,
+        "lr_scheduler": args.lr_scheduler,
+        "scheduler_config": {"factor": 0.5, "patience": 1} if scheduler else None,
         "threads": args.threads,
         "torch_version": str(torch.__version__),
         "torchvision_version": str(torchvision.__version__),
@@ -83,6 +87,7 @@ def main() -> None:
         metadata=metadata,
         frozen_backbone=model.features,
         patience=args.patience,
+        scheduler=scheduler,
     )
     history_path.write_text(json.dumps(history, indent=2), encoding="utf-8")
     print(f"Best checkpoint: {args.checkpoint}")
