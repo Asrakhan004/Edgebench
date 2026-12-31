@@ -11,7 +11,7 @@ dependencies = ["Pillow==13.0.0", "numpy==2.2.3"]
 
 [project.optional-dependencies]
 dev = ["pytest==8.3.5", "ruff==0.11.13"]
-ml = ["torch==2.7.1"]
+ml = ["torch==2.7.1", "torchvision==0.22.1", "scikit-learn==1.6.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -26,3 +26,4 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+

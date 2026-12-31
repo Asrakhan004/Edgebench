@@ -41,7 +41,7 @@ $env:TMP = $env:TEMP
 With the project virtual environment active, install the CPU build first.
 
 ```powershell
-python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e ".[dev,ml]"
 ```
 
@@ -60,3 +60,16 @@ This downloads the [Oxford archives](https://www.robots.ox.ac.uk/~vgg/data/pets/
 Oxford provides the dataset under CC BY-SA 4.0. See the source page for attribution and image copyright details.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREMENTS.md) and [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) for the design, machine assessment and progress.
+
+## Train MobileNetV3-Small
+
+With the environment active, the Oxford dataset prepared, and the ML dependencies installed, run from the project root.
+
+~~~powershell
+python scripts/train_mobilenet.py --epochs 5
+~~~
+
+This CPU run trains the new classification layer on the full training split and validates after every epoch. It saves the lowest-validation-loss checkpoint and a JSON history in artifacts/checkpoints/. Training can take a while on CPU.
+
+Use --help to see options. To start another run, choose a new --checkpoint path. The script refuses to overwrite an existing checkpoint. The first run may download pretrained weights into artifacts/torch_cache/ if they are not already present.
+

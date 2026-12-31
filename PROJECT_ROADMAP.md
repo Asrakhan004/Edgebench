@@ -7,7 +7,7 @@
 | 0 | Environment assessment and design | Complete |
 | 1 | Package, configuration, linting and tests | Complete |
 | 2 | Oxford-IIIT Pet acquisition, splits and preprocessing | Complete |
-| 3 | MobileNetV3-Small and ResNet18 training and evaluation | Pending |
+| 3 | MobileNetV3-Small and ResNet18 training and evaluation | In progress |
 | 4 | ONNX export, static INT8 calibration and validation | Pending |
 | 5 | Repeated benchmarks and JSON/CSV reports | Pending |
 | 6 | MLflow experiment tracking | Pending |
@@ -35,10 +35,21 @@ The download script was tested with local fixtures. A live download through the 
 
 ## Next milestone
 
-Implement model training and evaluation, starting with MobileNetV3-Small.
+Run the early-stopping MobileNet experiment and implement ResNet18 training and evaluation.
 
 ## Known limitations
 
-- No model training, inference, optimization or benchmark results exist yet.
-- Python 3.13 and CPU PyTorch 2.7.1 were verified locally. Torchvision and later ML dependencies still need verification.
+- Optimization and benchmark results are not available yet.
+- Python 3.13, CPU PyTorch 2.7.1 and Torchvision 0.22.1 were verified locally.
 - No CUDA device or Docker command was detected during the initial assessment.
+
+
+## Phase 3 progress
+
+- MobileNetV3-Small feature extraction, training and validation loops are implemented.
+- A small real-data smoke run was reported successfully.
+- The full-split training script saves the best validation-loss checkpoint and epoch history.
+- A five-epoch MobileNet run was reported complete, with 90.35% best validation accuracy.
+- Detailed validation metrics and a saved report are available.
+- Early stopping is implemented with validation-loss patience and best-checkpoint saving.
+- A new early-stopping MobileNet run, ResNet18, scheduling and final test evaluation remain pending.
